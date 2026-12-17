@@ -1,9 +1,8 @@
 
 <script>
-//   import { text } from "@sveltejs/kit";
-  import FeedbackForm from './components/FeedbackForm.svelte';
-  import FeedbackList from  './components/FeedbackList.svelte'
-  import FeedbackStats from './components/FeedbackStats.svelte';
+  import FeedbackForm from '$lib/components/FeedbackForm.svelte';
+  import FeedbackList from '$lib/components/FeedbackList.svelte';
+  import FeedbackStats from '$lib/components/FeedbackStats.svelte';
 
 
     let feedback =[
@@ -27,7 +26,11 @@
 
     $:count =feedback.length
 
-    $:average = feedback.reduce((a,{rating})=> a+rating,0)/feedback.length
+    $:average = count === 0 ? 0 : feedback.reduce((a,{rating})=> a+rating,0)/count
+
+    const addFeedback = (e) => {
+        feedback = [e.detail, ...feedback]
+    }
 
     const deleteFeedback =(e)=>{
         const itemId = e.detail
@@ -36,7 +39,7 @@
 </script>
 
 <main>
-    <FeedbackForm/>
+    <FeedbackForm on:add-feedback={addFeedback}/>
     <FeedbackStats {count} {average}/>
 <FeedbackList {feedback} on:delete-feedback={deleteFeedback}/>
 

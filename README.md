@@ -1,38 +1,33 @@
-# sv
+# Feedback App
 
-Everything you need to build a Svelte project, powered by [`sv`](https://github.com/sveltejs/cli).
+A small SvelteKit app for collecting customer feedback: pick a rating from 1 to 10, write a comment, and see the review count and average rating update instantly.
 
-## Creating a project
+![SvelteKit](https://img.shields.io/badge/SvelteKit-FF3E00?logo=svelte&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-06B6D4?logo=tailwindcss&logoColor=white)
 
-If you're seeing this, you've probably already done this step. Congrats!
+## Features
 
-```bash
-# create a new project in the current directory
-npx sv create
+- Rating selector (1–10) and a comment box with live validation (minimum 10 characters)
+- New feedback appears at the top of the list as soon as it is sent
+- Delete any feedback item
+- Review count and average rating recalculated reactively
 
-# create a new project in my-app
-npx sv create my-app
-```
+## How it is built
 
-## Developing
+The page keeps the feedback list in component state and passes it down to small reusable components in `src/lib/components/`:
 
-Once you've created a project and installed dependencies with `npm install` (or `pnpm install` or `yarn`), start a development server:
+| Component | Role |
+|---|---|
+| `FeedbackForm` | Rating + comment form; dispatches an `add-feedback` event |
+| `FeedbackStats` | Review count and average rating |
+| `FeedbackList` / `FeedbackItem` | Renders each review; dispatches `delete-feedback` |
+| `Card`, `Button` | Shared UI building blocks |
 
-```bash
-npm run dev
-
-# or start the server and open the app in a new browser tab
-npm run dev -- --open
-```
-
-## Building
-
-To create a production version of your app:
+## Run locally
 
 ```bash
-npm run build
+git clone https://github.com/Owskar/BasicFeedbackForm.git
+cd BasicFeedbackForm
+npm install
+npm run dev        # http://localhost:5173
 ```
-
-You can preview the production build with `npm run preview`.
-
-> To deploy your app, you may need to install an [adapter](https://svelte.dev/docs/kit/adapters) for your target environment.

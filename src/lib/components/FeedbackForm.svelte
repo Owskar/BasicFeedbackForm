@@ -1,19 +1,29 @@
 <script>
+    import { createEventDispatcher } from 'svelte'
     import Card from "./Card.svelte";
     import Button from "./Button.svelte";
     let text = ''
-    let btnDisabled = false;
+    let rating = 10
+    let btnDisabled = true;
+    const dispatch = createEventDispatcher()
     let min = 10
     let message
     const handleInput = () => {
         if(text.trim().length<=min){
-            message=`The text must be at list ${min} characters`
+            message=`The text must be at least ${min} characters`
             btnDisabled =true
         }
         else{
             message= null
             btnDisabled = false
         }
+    }
+
+    const handleSubmit = () => {
+        if (text.trim().length <= min) return
+        dispatch('add-feedback', { id: Date.now(), rating: +rating, text: text.trim() })
+        text = ''
+        btnDisabled = true
     }
 </script>
 
@@ -23,7 +33,15 @@
             How would you rate your service with us?
         </h2>
     </header>
-    <form class="space-y-4">
+    <form class="space-y-4" on:submit|preventDefault={handleSubmit}>
+        <label class="flex items-center gap-3 text-gray-700">
+            Rating
+            <select bind:value={rating} class="px-3 py-2 bg-gray-100 border border-gray-300 rounded-lg">
+                {#each [10, 9, 8, 7, 6, 5, 4, 3, 2, 1] as n}
+                    <option value={n}>{n}</option>
+                {/each}
+            </select>
+        </label>
         <div class="input-group flex items-center gap-4">
             <input 
                 type="text" 
